@@ -3,6 +3,11 @@ import type { FeaturedProject } from "./portfolioTypes";
 // Original review wording from the supplied Google review export and client messages.
 // Project associations explicitly confirmed by the client.
 export const confirmedPortfolioReviews: Record<string, NonNullable<FeaturedProject["testimonial"]>> = {
+  "Electrical Specialists, Inc.": {
+    name: "Electrical Specialists, Inc.",
+    role: "Client Testimonial",
+    quote: ["We couldn’t be happier with how our new website turned out for Electrical Specialists Inc. Tim with Graylock Digital did an outstanding job creating a clean, professional website that represents our business well. We are extremely pleased with the quality of his work and the finished product. I would highly recommend Tim and Graylock Digital to anyone looking to have a website built for their business!"],
+  },
   "Greenfield Mobile Welding": {
     name: "Pj Greenfield",
     role: "5-star Google Review",
