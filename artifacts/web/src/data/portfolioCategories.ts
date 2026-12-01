@@ -32,7 +32,7 @@ const domains: Record<PortfolioCategory, string[]> = {
     "benevolentauctions.com", "smarttaxcrna.com", "bentoneducation.com", "crnamentor.com",
     "beymerauctions.com", "canvlaw.co", "southpawcpas.com", "whiskerscreek.com",
   ],
-  "Nonprofits & Associations": ["ilcrnapac.com", "kana.org", "thebrothersdream.org"],
+  "Nonprofits & Associations": ["hasnaanesthesia.org", "ilcrnapac.com", "kana.org", "thebrothersdream.org"],
   "Real Estate": ["willowrealestategroup.com", "erinsells775.com"],
   "Retail & Creative": ["shanecampcomedian.com", "emboxed.com", "olivecreeknursery.com", "shootingperformanceinstitute.com", "desertmfg.com"],
 };
