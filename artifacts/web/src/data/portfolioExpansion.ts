@@ -2,6 +2,7 @@ import type { FeaturedProject } from "./portfolioTypes";
 
 const images = import.meta.glob<string>("../assets/work/devices/*-desktop.webp", { eager: true, query: "?url", import: "default" });
 const sites = [
+  { name: "Waymarker Financial Advisors", category: "Financial Planning", url: "https://waymarkeradvisors.com/", description: "Financial planning and investment management for Reno and Northern Nevada." },
   { name: "American Auctions, Liquidations, Appraisals, Inc.", category: "Auctions & Asset Remarketing", url: "https://aalainc.com/", description: "Auctions, liquidations, and asset remarketing nationwide, with offices in New York and California." },
   { name: "Sayre & Jones Fundraising Auctioneers", category: "Fundraising Auctions", url: "https://sayreandjonesauctioneers.com/", description: "Chicagoland fundraising auctioneers since 1986, offering live charity auctions, Fund-a-Need, emceeing, and auction consulting." },
   { name: "Haitian American Society of Nurse Anesthesiology", category: "Professional Association", url: "https://hasnaanesthesia.org/", description: "A professional society rooted in Haitian heritage, connecting nurse anesthetists, nurses, and students through education, advocacy, and service." },

@@ -29,6 +29,7 @@ const domains: Record<PortfolioCategory, string[]> = {
     "renewedvitalityandwellness.com", "summitviewtf.com", "thesnoozesociety.com", "vitalityehealth.com", "yogasolrising.com",
   ],
   "Professional Services": [
+    "waymarkeradvisors.com",
     "aalainc.com",
     "sayreandjonesauctioneers.com",
     "benevolentauctions.com", "smarttaxcrna.com", "bentoneducation.com", "crnamentor.com",
