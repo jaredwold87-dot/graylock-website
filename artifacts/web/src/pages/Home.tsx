@@ -1,4 +1,5 @@
 import { SEO } from "@/components/SEO";
+import { ClientTrustBar } from "@/components/home/ClientTrustBar";
 import { HeroSection } from "@/components/home/HeroSection";
 import { HeroBenefitsSection } from "@/components/home/HeroBenefitsSection";
 import { GoogleReviewProofBar } from "@/components/home/GoogleReviewProofBar";
@@ -21,6 +22,7 @@ export default function Home() {
         description="Mobile-first websites for private medical practices, accounting firms, and industrial & construction companies. Built in 7–10 business days. Flat monthly rate, no long-term contracts."
         url="https://graylockdigital.com/"
       />
+      <ClientTrustBar />
       <HeroSection />
       <HeroBenefitsSection />
       <GoogleReviewProofBar />

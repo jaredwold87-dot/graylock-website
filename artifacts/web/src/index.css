@@ -564,3 +564,27 @@
     bottom: calc(4.9rem + env(safe-area-inset-bottom));
   }
 }
+
+/* Homepage client logo bar */
+.client-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.client-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: client-marquee 120s linear infinite;
+}
+.client-marquee:hover .client-marquee-track,
+.client-marquee:active .client-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes client-marquee {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee { overflow-x: auto; }
+  .client-marquee-track { animation: none; }
+  .client-marquee-copy { display: none; }
+}

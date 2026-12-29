@@ -2,31 +2,13 @@ import { CTAButton } from "@/components/ui/CTAButton";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import heroDesktopTopographic from "@/assets/hero-desktop-topographic.webp";
 import heroMobileTopographic from "@/assets/hero-mobile-topographic.webp";
-import heroMobileWillowDevices from "@/assets/hero-mobile-willow-devices.webp";
-import markHeroExcerpt from "@/assets/reviews/mark_nelson_hero_extended.webp";
-
-function HeroClientReview() {
-  return (
-    <figure className="mt-4 w-full max-w-[410px] mx-auto lg:mt-[-108px] lg:translate-x-[-92px] relative z-10">
-      <img
-        src={markHeroExcerpt}
-        width={962}
-        height={396}
-        alt="Mark Nelson’s five-star Google review excerpt: The lead generation has been amazing, we have been converting leads into actual customers because of this website. My previous vendor I used for our website platform generated a lot of leads, but no conversions into actual customers. I highly recommend Graylock Digital."
-        className="w-full h-auto rounded-lg shadow-lg ring-2 ring-[#C5DA5A]"
-      />
-      <figcaption className="mt-2 text-center text-offwhite/80 font-sans text-xs">
-        Mark Nelson · Willow Realty Group · Review excerpt
-      </figcaption>
-    </figure>
-  );
-}
+import { HeroShowcase } from "./HeroShowcase";
 
 export function HeroSection() {
   return (
     <>
     <section
-      className="overflow-hidden relative md:min-h-screen lg:min-h-[max(100vh,calc(20vh+min(28.633vw,427px)+170px))] md:flex md:flex-col"
+      className="overflow-hidden relative lg:min-h-[max(calc(100vh-200px),calc(6vh+min(28.633vw,427px)+200px))] md:flex md:flex-col"
       style={{ backgroundColor: "#0f0f0f" }}
     >
       {/* Mobile: textured wallpaper with a dark text-safe overlay */}
@@ -83,18 +65,11 @@ export function HeroSection() {
             "linear-gradient(to right, rgba(8,8,8,0.58) 0%, rgba(8,8,8,0.38) 42%, rgba(8,8,8,0.12) 68%, transparent 82%)",
         }}
       />
-      {/* Desktop: shared Willow laptop-and-phone cutout with proof caption */}
-      <div className="absolute hidden lg:flex pointer-events-none left-[75%] -translate-x-1/2 top-[20vh] w-[min(44vw,656px)] xl:w-[min(47vw,700px)] z-[1] flex-col items-center">
-        <img
-          src={heroMobileWillowDevices}
-          alt="Willow Realty Group’s website on a laptop and phone"
-          className="w-full h-auto"
-          loading="eager"
-          decoding="async"
-        />
-        <HeroClientReview />
+      {/* Desktop: rotating client showcase */}
+      <div className="absolute hidden lg:flex pointer-events-none left-[75%] -translate-x-1/2 top-[6vh] w-[min(44vw,656px)] xl:w-[min(47vw,700px)] z-[11] flex-col items-center">
+        <HeroShowcase eager />
       </div>
-      <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10 pt-32 pb-16 md:py-24 md:flex-1 md:flex md:items-center lg:items-start lg:pt-[20vh]">
+      <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10 pt-10 pb-16 md:py-16 md:flex-1 md:flex md:items-center lg:items-start lg:pt-[8vh]">
         <div className="max-w-2xl">
           <ScrollReveal>
             <p className="text-[#E85D26] text-xs md:text-sm font-sans font-bold uppercase tracking-widest mb-4">
@@ -119,13 +94,7 @@ export function HeroSection() {
               </div>
             </div>
             <div className="lg:hidden mt-10 max-w-lg mx-auto">
-              <img
-                src={heroMobileWillowDevices}
-                alt="Willow Realty Group’s website on a laptop and phone"
-                className="w-full h-auto"
-                loading="lazy"
-              />
-              <HeroClientReview />
+              <HeroShowcase />
             </div>
           </ScrollReveal>
         </div>
