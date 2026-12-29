@@ -22,8 +22,8 @@ export default function Home() {
         description="Mobile-first websites for private medical practices, accounting firms, and industrial & construction companies. Built in 7–10 business days. Flat monthly rate, no long-term contracts."
         url="https://graylockdigital.com/"
       />
-      <ClientTrustBar />
       <HeroSection />
+      <ClientTrustBar />
       <HeroBenefitsSection />
       <GoogleReviewProofBar />
       <ClientExperiencesSection />

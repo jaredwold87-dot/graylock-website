@@ -1,11 +1,8 @@
 import { clientLogos } from "@/data/clientLogos";
 
-/** Scrolling row of client logos directly beneath the header menu. */
+/** Scrolling row of client logos directly beneath the homepage hero. */
 export function ClientTrustBar() {
   return (
-    <>
-      {/* Keeps the fixed header on its dark backdrop, above the light bar. */}
-      <div className="h-16 md:h-[77px] bg-[#0F0F0F]" aria-hidden="true" />
       <section aria-labelledby="client-trust-heading" className="bg-white py-4 md:py-5">
         <h2
           id="client-trust-heading"
@@ -38,6 +35,5 @@ export function ClientTrustBar() {
           </div>
         </div>
       </section>
-    </>
   );
 }
