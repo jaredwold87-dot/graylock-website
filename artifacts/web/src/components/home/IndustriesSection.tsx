@@ -5,14 +5,14 @@ import {
   Droplets,
   Wrench,
   Zap,
-  Wind,
+  HeartHandshake,
   Trees,
   Building2,
   Activity,
   Stethoscope,
   Smile,
   Eye,
-  Dumbbell,
+  Users,
   Calculator,
   Hammer,
 } from "lucide-react";
@@ -30,11 +30,11 @@ const customerTypes = [
   { label: "Accountants", icon: Calculator },
   { label: "Home Builders", icon: Home },
   { label: "Plumbers", icon: Wrench },
-  { label: "HVAC Companies", icon: Wind },
+  { label: "Nonprofits", icon: HeartHandshake },
   { label: "Optometrists", icon: Eye },
   { label: "Excavation Companies", icon: Truck },
   { label: "Electricians", icon: Zap },
-  { label: "Physical Therapists", icon: Dumbbell },
+  { label: "Associations", icon: Users },
 ];
 
 export function IndustriesSection() {
