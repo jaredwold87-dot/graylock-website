@@ -12,7 +12,7 @@ const businessTypes = [
 /** Scrolling row of client logos directly beneath the homepage hero. */
 export function ClientTrustBar() {
   return (
-      <section aria-labelledby="client-trust-heading" className="bg-white pt-4 pb-4 md:pt-5">
+      <section aria-labelledby="client-trust-heading" className="bg-white pt-4 pb-6 md:pt-5 md:pb-7">
         <h2
           id="client-trust-heading"
           className="mb-2 md:mb-3 text-center font-sans text-[0.7rem] md:text-xs font-semibold uppercase tracking-[0.25em] text-[#6b6f75]"
@@ -43,7 +43,7 @@ export function ClientTrustBar() {
             ))}
           </div>
         </div>
-        <div className="max-w-7xl mx-auto mt-1 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto mt-7 md:mt-9 px-6 md:px-12">
           <p className="font-sans text-[0.7rem] md:text-xs font-semibold uppercase tracking-[0.25em] text-[#6b6f75]">
             Who We Build For
           </p>
