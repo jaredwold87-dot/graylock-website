@@ -36,14 +36,13 @@ export function ClientTrustBar() {
         </div>
         <div className="max-w-7xl mx-auto mt-7 md:mt-9 px-6 md:px-12 grid md:grid-cols-2 md:items-center gap-3 md:gap-10">
           <div>
-            <span className="text-[#B23E16] font-bold tracking-wider text-sm uppercase mb-2 block">Who We Build For</span>
+            <span className="text-[#B23E16] font-bold tracking-wider text-sm uppercase mb-2 block">Who We Work With</span>
             <h2 className="text-2xl lg:text-[2rem] leading-tight font-display font-medium text-[#292B2E] tracking-tight text-balance">
-              If your customers check you out online before they choose you, we build for you.
+              Built for businesses that run on reputation.
             </h2>
           </div>
           <p className="max-w-[75ch] font-sans text-base lg:text-[1.0625rem] leading-normal lg:leading-relaxed text-[#292B2E]/70">
-            Contractors, medical and wellness practices, real estate, professional services, associations, and{" "}
-            <span className="whitespace-nowrap text-[#B23E16]">anesthesia &amp; CRNA</span> businesses are a few of the industries we've built for. If your business depends on earning trust before the first conversation, it's a fit, whatever the industry.
+            Whether you run a contracting company, a healthcare or anesthesia &amp; CRNA practice, a real estate team, a professional firm, or an association, your website is usually the first thing a referral or prospect sees. We work with established businesses and organizations across the country that want a site that actually reflects the quality of their work.
           </p>
         </div>
       </section>
