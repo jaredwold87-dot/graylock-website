@@ -1,6 +1,5 @@
 import { SEO } from "@/components/SEO";
 import { ClientTrustBar } from "@/components/home/ClientTrustBar";
-import { WhoWeBuildForSection } from "@/components/home/WhoWeBuildForSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { HeroBenefitsSection } from "@/components/home/HeroBenefitsSection";
 import { GoogleReviewProofBar } from "@/components/home/GoogleReviewProofBar";
@@ -25,7 +24,6 @@ export default function Home() {
       />
       <HeroSection />
       <ClientTrustBar />
-      <WhoWeBuildForSection />
       <HeroBenefitsSection />
       <GoogleReviewProofBar />
       <ClientExperiencesSection />
