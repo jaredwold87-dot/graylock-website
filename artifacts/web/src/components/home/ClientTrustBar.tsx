@@ -42,7 +42,7 @@ export function ClientTrustBar() {
             </h2>
           </div>
           <p className="max-w-[75ch] font-sans text-lg md:text-xl leading-relaxed text-[#292B2E]/70">
-            Whether you run a contracting company, a healthcare or anesthesia &amp; CRNA practice, a real estate team, a professional firm, or an association, your website is usually the first thing a referral or prospect sees. We work with established businesses and organizations across the country that want a site that actually reflects the quality of their work.
+            Whether you run a contracting company, a healthcare practice, a real estate team, a professional firm, or an association, your website is usually the first thing a referral or prospect sees. We work with established businesses and organizations across the country that want a site that actually reflects the quality of their work.
           </p>
         </div>
       </section>
