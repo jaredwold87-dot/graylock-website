@@ -114,7 +114,7 @@ export function WellDrillerHero() {
         />
 
         {/* pt clears the fixed (transparent-at-top) global navbar */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-[96px] md:pt-[108px] pb-10">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-10 md:pt-12 pb-10">
           <ScrollReveal>
             <HeroCopy />
             {/* Transparent laptop + phone cutout (same asset as "What We Do") — sits
@@ -148,7 +148,7 @@ export function WellDrillerHero() {
       <div className="hidden xl:block" style={{ backgroundColor: "#1B191F" }}>
         <div className="relative max-w-[1920px] mx-auto">
           {/* Full first screen: hero runs to the fold; proof bar starts below it */}
-          <div className="relative h-screen min-h-[620px] overflow-hidden">
+          <div className="relative h-[calc(100vh-114px)] min-h-[560px] overflow-hidden">
             {/* Device asset anchored bottom-right at its native aspect ratio so the
                 laptop and phone screens are never cropped or covered */}
             <img

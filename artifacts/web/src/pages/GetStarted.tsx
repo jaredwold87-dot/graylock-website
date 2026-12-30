@@ -76,7 +76,7 @@ export default function GetStarted() {
   return (
     <>
       <SEO title="Request a 15-Minute Discovery Call | Graylock Digital" description="Request a free 15-minute discovery call with Tim. Takes under a minute — we'll reach out within one business day. No obligation, no pressure." url="https://graylockdigital.com/get-started" />
-      <div className="min-h-[100dvh] bg-[#0F0F0F] pt-[72px] md:pt-[84px] flex flex-col">
+      <div className="min-h-[calc(100dvh-64px)] md:min-h-[calc(100dvh-114px)] bg-[#0F0F0F] flex flex-col">
         <div className="flex-1 flex flex-col md:flex-row">
 
           {/* Intro Column - Charcoal */}

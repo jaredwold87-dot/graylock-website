@@ -93,7 +93,7 @@ export default function OurStrategy() {
         url="https://graylockdigital.com/our-strategy"
       />
 
-      <section className="relative bg-charcoal pt-24 pb-20 md:pt-32 md:pb-28 px-6 md:px-12 overflow-hidden">
+      <section className="relative bg-charcoal pt-16 pb-20 md:pt-20 md:pb-28 px-6 md:px-12 overflow-hidden">
         <HeroBackgroundImage src={`${import.meta.env.BASE_URL}hero-strategy-overview.png`} />
         <div className="absolute inset-0 bg-charcoal/85" />
 

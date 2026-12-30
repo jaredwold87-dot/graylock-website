@@ -86,7 +86,7 @@ export default function Realtors() {
       {/* 1. Hero */}
       <section
         data-section="hero"
-        className="relative overflow-hidden bg-[#0F0F0F] pt-32 pb-16 md:py-24 lg:pt-[20vh] lg:pb-0"
+        className="relative overflow-hidden bg-[#0F0F0F] pt-12 pb-16 md:pt-16 md:pb-24 lg:pb-0"
       >
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-8 items-center lg:items-start lg:min-h-[600px]">

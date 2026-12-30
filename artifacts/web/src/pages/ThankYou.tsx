@@ -39,7 +39,7 @@ export default function ThankYou() {
     <>
       <SEO title="Thank You | Graylock Digital" description="Your inquiry has been received. Tim will reach out within one business day to schedule your free evaluation call." noindex />
 
-      <section className="bg-charcoal pt-32 pb-12 md:pt-40 md:pb-16 px-6 md:px-12">
+      <section className="bg-charcoal pt-16 pb-12 md:pt-20 md:pb-16 px-6 md:px-12">
         <ScrollReveal className="max-w-2xl w-full mx-auto text-center bg-navy p-10 md:p-16 rounded-3xl border border-gunmetal shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-orange/10 rounded-full blur-3xl pointer-events-none"></div>
 

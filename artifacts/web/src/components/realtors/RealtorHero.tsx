@@ -27,7 +27,7 @@ export function RealtorHero() {
         className="absolute bottom-0 -left-40 w-[480px] h-[480px] rounded-full bg-[#E85D26]/[0.05] blur-[110px]"
       />
 
-      <div className="relative max-w-7xl mx-auto px-6 md:px-12 pt-32 md:pt-36 xl:pt-40 pb-14 md:pb-16 xl:pb-20">
+      <div className="relative max-w-7xl mx-auto px-6 md:px-12 pt-12 md:pt-14 xl:pt-16 pb-14 md:pb-16 xl:pb-20">
         <div className="flex flex-col xl:flex-row xl:items-center gap-12 xl:gap-16">
           {/* Copy + CTA */}
           <div className="xl:w-[46%] max-w-[640px]">

@@ -155,7 +155,7 @@ export function StandardIndustryPage({
 
   return (
     <div data-industry-route={data.route} className="theme-black bg-[#0F0F0F] min-h-screen">
-      <section data-section="hero" className="relative bg-[#0F0F0F] text-offwhite overflow-hidden border-b border-white/5 py-24 md:py-32 lg:py-40">
+      <section data-section="hero" className="relative bg-[#0F0F0F] text-offwhite overflow-hidden border-b border-white/5 pt-12 pb-24 md:pt-16 md:pb-32 lg:pt-20 lg:pb-40">
         <div className="absolute inset-0 z-0 pointer-events-none opacity-30">
            <div className="absolute top-1/4 -right-1/4 w-[800px] h-[800px] rounded-full bg-[#E85D26]/[0.05] blur-[100px]" />
         </div>

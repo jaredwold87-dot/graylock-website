@@ -132,7 +132,7 @@ export function CabinetMakerHero() {
           }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-[96px] md:pt-[108px] pb-10">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-10 md:pt-12 pb-10">
           <ScrollReveal>
             <HeroCopy />
             {/* Transparent laptop + phone cutout (same asset as "What We Do") */}

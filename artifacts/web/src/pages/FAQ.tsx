@@ -217,7 +217,7 @@ export default function FAQ() {
         </script>
       </Helmet>
 
-      <section className="relative bg-charcoal pt-24 pb-14 md:pt-32 md:pb-20 px-6 md:px-12 overflow-hidden">
+      <section className="relative bg-charcoal py-14 md:py-20 px-6 md:px-12 overflow-hidden">
         <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-orange/10 blur-3xl pointer-events-none" />
         <div className="relative max-w-4xl mx-auto text-center">

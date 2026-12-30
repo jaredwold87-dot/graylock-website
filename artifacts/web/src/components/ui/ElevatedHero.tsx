@@ -34,7 +34,7 @@ export function ElevatedHero({
       <link rel="preload" as="image" href={backgroundImage} fetchPriority="high" />
     </Helmet>
     <section
-      className="relative min-h-[48vh] md:min-h-[65vh] flex items-center justify-center px-6 md:px-12 pt-32 pb-16 md:py-24 overflow-hidden"
+      className="relative min-h-[calc(48vh-64px)] md:min-h-[calc(65vh-114px)] flex items-center justify-center px-6 md:px-12 py-16 md:py-20 overflow-hidden"
       style={{
         backgroundColor: "#0f0f0f",
         backgroundImage: `url(${backgroundImage})`,

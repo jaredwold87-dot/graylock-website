@@ -131,7 +131,7 @@ export default function IndustryLandingPage({
         }}
       />
 
-      <section className="relative bg-charcoal pt-24 pb-20 md:pt-32 md:pb-28 px-6 md:px-12 overflow-hidden">
+      <section className="relative bg-charcoal pt-16 pb-20 md:pt-20 md:pb-28 px-6 md:px-12 overflow-hidden">
         {data.hero.backgroundImage && (() => {
           const src = data.hero.backgroundImage;
           const base = src.replace(/\.(jpg|jpeg|png)$/i, "");

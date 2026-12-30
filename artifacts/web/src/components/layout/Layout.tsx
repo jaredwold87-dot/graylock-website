@@ -9,7 +9,9 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="app-fade-in min-h-screen flex flex-col bg-[#0F0F0F]">
       <Navbar />
-      <main className="flex-grow">
+      {/* Page headers start below the fixed menu bar (64px mobile, 114px desktop).
+          The homepage hero already makes this offset itself. */}
+      <main className={location === "/" ? "flex-grow" : "flex-grow pt-16 md:pt-[114px]"}>
         {children}
       </main>
       <Footer />
