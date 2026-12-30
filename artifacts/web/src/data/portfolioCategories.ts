@@ -1,17 +1,18 @@
 import type { FeaturedProject } from "./portfolioTypes";
 
 export const portfolioCategories = [
-  "Services & Trades",
+  "Home Services & Contractors",
   "Medical & Wellness",
   "Professional Services",
-  "Nonprofits & Associations",
+  "Associations & Nonprofits",
+  "Anesthesia & CRNA",
   "Real Estate",
   "Retail & Creative",
 ] as const;
 export type PortfolioCategory = typeof portfolioCategories[number];
 
 const domains: Record<PortfolioCategory, string[]> = {
-  "Services & Trades": [
+  "Home Services & Contractors": [
     "greenfieldweldingandrepair.com",
     "myelectrician618.com",
     "spokanekitchenconcierge.com", "championwaterwellservice.com", "legacyoutdoorlivingnv.com",
@@ -35,13 +36,27 @@ const domains: Record<PortfolioCategory, string[]> = {
     "benevolentauctions.com", "smarttaxcrna.com", "bentoneducation.com", "crnamentor.com",
     "beymerauctions.com", "canvlaw.co", "southpawcpas.com", "whiskerscreek.com",
   ],
-  "Nonprofits & Associations": ["hasnaanesthesia.org", "ilcrnapac.com", "kana.org", "thebrothersdream.org"],
+  "Associations & Nonprofits": ["hasnaanesthesia.org", "ilcrnapac.com", "kana.org", "thebrothersdream.org"],
+  "Anesthesia & CRNA": [
+    "atlasanesthesia.co", "highpeaksanesthesia.com", "bluegrassanes.com", "anesthesiamhk.com",
+    "bentoneducation.com", "ilcrnapac.com", "kana.org", "hasnaanesthesia.org", "smarttaxcrna.com", "crnamentor.com",
+  ],
   "Real Estate": ["willowrealestategroup.com", "erinsells775.com"],
   "Retail & Creative": ["shanecampcomedian.com", "emboxed.com", "olivecreeknursery.com", "shootingperformanceinstitute.com", "desertmfg.com"],
 };
 
-export function getPortfolioCategory(project: FeaturedProject): PortfolioCategory | undefined {
-  if (!project.url) return undefined;
-  const domain = new URL(project.url).hostname.replace(/^www\./, "");
-  return portfolioCategories.find(category => domains[category].includes(domain));
+export const portfolioFilterSlugs: Record<PortfolioCategory, string> = {
+  "Home Services & Contractors": "home-services-contractors",
+  "Medical & Wellness": "medical-wellness",
+  "Professional Services": "professional-services",
+  "Associations & Nonprofits": "associations-nonprofits",
+  "Anesthesia & CRNA": "anesthesia-crna",
+  "Real Estate": "real-estate",
+  "Retail & Creative": "retail-creative",
+};
+
+/** A project can appear under more than one category. */
+export function isInPortfolioCategory(project: FeaturedProject, category: PortfolioCategory) {
+  if (!project.url) return false;
+  return domains[category].includes(new URL(project.url).hostname.replace(/^www\./, ""));
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -9,7 +9,7 @@ import { additionalPortfolioProjects } from "@/data/additionalPortfolioProjects"
 import { ProjectDevices } from "@/components/portfolio/ProjectDevices";
 import { portfolioExpansion } from "@/data/portfolioExpansion";
 import { confirmedPortfolioReviews } from "@/data/confirmedPortfolioReviews";
-import { getPortfolioCategory, portfolioCategories, type PortfolioCategory } from "@/data/portfolioCategories";
+import { isInPortfolioCategory, portfolioCategories, portfolioFilterSlugs, type PortfolioCategory } from "@/data/portfolioCategories";
 
 import spiTransformation from "@/assets/work/spi-transformation.webp";
 import perksTransformation from "@/assets/work/perks-transformation.webp";
@@ -769,12 +769,35 @@ function ProjectModal({ project, onClose }: { project: FeaturedProject; onClose:
   );
 }
 
+function categoryFromUrl(): PortfolioCategory | "All" {
+  if (typeof window === "undefined") return "All";
+  const slug = new URLSearchParams(window.location.search).get("filter");
+  return portfolioCategories.find(category => portfolioFilterSlugs[category] === slug) ?? "All";
+}
+
 export default function Work() {
   const [selectedProject, setSelectedProject] = useState<FeaturedProject | null>(null);
-  const [category, setCategory] = useState<PortfolioCategory | "All">("All");
+  const [category, setCategory] = useState<PortfolioCategory | "All">(categoryFromUrl);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  // Arriving with ?filter= lands on the filtered list. The delay lets the
+  // router's scroll-to-top run first.
+  useEffect(() => {
+    if (categoryFromUrl() === "All") return;
+    const timer = window.setTimeout(() => gridRef.current?.scrollIntoView({ behavior: "instant" }), 100);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const selectCategory = (option: PortfolioCategory | "All") => {
+    setCategory(option);
+    const url = new URL(window.location.href);
+    if (option === "All") url.searchParams.delete("filter");
+    else url.searchParams.set("filter", portfolioFilterSlugs[option]);
+    window.history.replaceState(window.history.state, "", url);
+  };
   const visibleProjects = category === "All"
     ? orderedFeaturedProjects
-    : orderedFeaturedProjects.filter(project => getPortfolioCategory(project) === category);
+    : orderedFeaturedProjects.filter(project => isInPortfolioCategory(project, category));
 
   return (
     <>
@@ -795,13 +818,13 @@ export default function Work() {
 
       {/* ── Gallery ── */}
       <section className="bg-[#0f0f0f] py-24 md:py-32 relative z-10">
-        <div className="px-6 md:px-12 max-w-[100rem] mx-auto mb-12">
+        <div ref={gridRef} className="scroll-mt-28 px-6 md:px-12 max-w-[100rem] mx-auto mb-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
             <h2 className="font-display text-3xl md:text-4xl text-white">Explore Our Work</h2>
           </div>
           <div role="group" aria-label="Filter projects by industry" className="flex flex-wrap gap-2">
             {(["All", ...portfolioCategories] as const).map(option => {
-              return <button key={option} type="button" aria-pressed={category === option} onClick={() => setCategory(option)}
+              return <button key={option} type="button" aria-pressed={category === option} onClick={() => selectCategory(option)}
                 className={`rounded-full px-4 py-2.5 text-sm font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f0f0f] ${category === option ? "bg-orange border-orange text-white" : "border-white/20 text-white/80 hover:bg-white/10 hover:text-white"}`}>
                 {option}
               </button>;
