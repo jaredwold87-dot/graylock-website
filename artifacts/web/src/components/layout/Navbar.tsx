@@ -85,10 +85,8 @@ export function Navbar() {
     <>
       <nav
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-          isScrolled
-            ? "bg-[#0F0F0F] shadow-[0_4px_20px_rgba(0,0,0,0.3)]"
-            : "bg-transparent"
+          "fixed top-0 left-0 right-0 z-50 bg-[#0F0F0F] transition-shadow duration-500",
+          isScrolled && "shadow-[0_4px_20px_rgba(0,0,0,0.3)]"
         )}
       >
         {/* Top row: brand, social, contact and booking */}
