@@ -38,27 +38,23 @@ export function FounderAccountabilitySection() {
           </p>
         </ScrollReveal>
 
-        <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
           {FOUNDERS.map((founder, index) => (
-            <ScrollReveal key={founder.name} delay={index * 0.1} className="h-full">
-              <article className="grid h-full grid-cols-[112px_1fr] overflow-hidden rounded-xl border border-[#1a202c]/10 bg-[#F8F7F5] shadow-[0_18px_50px_rgba(26,32,44,0.09)] sm:grid-cols-[150px_1fr]">
-                <img
-                  src={founder.image}
-                  alt={`${founder.name}, ${founder.role}`}
-                  className="h-full min-h-[230px] w-full object-cover object-top grayscale"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="flex flex-col justify-center p-5 sm:p-7">
-                  <h3 className="font-display text-3xl text-[#1a202c]">{founder.name}</h3>
-                  <p className="mt-2 font-sans text-[11px] font-bold uppercase leading-relaxed tracking-[0.13em] text-[#B23E16]">
-                    {founder.role}
-                  </p>
-                  <p className="mt-4 font-sans text-sm leading-relaxed text-[#1a202c]/70">
-                    {founder.description}
-                  </p>
-                </div>
-              </article>
+            <ScrollReveal key={founder.name} delay={index * 0.1} className="mx-auto w-full max-w-sm text-center">
+              <img
+                src={founder.image}
+                alt={`${founder.name}, ${founder.role}`}
+                className="aspect-square h-auto w-full object-cover object-top grayscale"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 className="mt-6 font-display text-3xl text-[#1a202c]">{founder.name}</h3>
+              <p className="mt-2 font-sans text-xs font-bold uppercase leading-relaxed tracking-[0.13em] text-[#B23E16]">
+                {founder.role}
+              </p>
+              <p className="mt-3 font-sans text-base leading-relaxed text-[#1a202c]/70">
+                {founder.description}
+              </p>
             </ScrollReveal>
           ))}
         </div>
