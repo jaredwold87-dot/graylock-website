@@ -1,14 +1,5 @@
 import { clientLogos } from "@/data/clientLogos";
 
-const businessTypes = [
-  "Home Services & Contractors",
-  "Medical & Wellness Practices",
-  "Real Estate",
-  "Professional Services",
-  "Associations & Nonprofits",
-  "Anesthesia & CRNA",
-];
-
 /** Scrolling row of client logos directly beneath the homepage hero. */
 export function ClientTrustBar() {
   return (
@@ -43,27 +34,16 @@ export function ClientTrustBar() {
             ))}
           </div>
         </div>
-        <div className="max-w-7xl mx-auto mt-7 md:mt-9 px-6 md:px-12">
-          <p className="font-sans text-[0.7rem] md:text-xs font-semibold uppercase tracking-[0.25em] text-[#6b6f75]">
-            Who We Build For
-          </p>
-          {/* Each name draws its dot to the left; the clip hides it at the start of a wrapped row. */}
-          <div className="overflow-hidden">
-            <ul className="-ml-4 flex flex-wrap">
-              {businessTypes.map((type) => (
-                <li
-                  key={type}
-                  className={`relative whitespace-nowrap pl-4 font-sans text-base sm:text-lg font-semibold leading-7 before:absolute before:left-1 before:text-[#E85D26] before:content-['·'] before:font-bold ${
-                    type === "Anesthesia & CRNA" ? "text-[#B23E16]" : "text-[#292B2E]"
-                  }`}
-                >
-                  {type}
-                </li>
-              ))}
-            </ul>
+        <div className="max-w-7xl mx-auto mt-7 md:mt-9 px-6 md:px-12 grid md:grid-cols-2 md:items-center gap-3 md:gap-10">
+          <div>
+            <span className="text-[#B23E16] font-bold tracking-wider text-sm uppercase mb-2 block">Who We Build For</span>
+            <h2 className="text-2xl lg:text-[2rem] leading-tight font-display font-medium text-[#292B2E] tracking-tight text-balance">
+              If your customers check you out online before they choose you, we build for you.
+            </h2>
           </div>
-          <p className="font-sans text-[0.9375rem] md:text-base text-[#6b6f75]">
-            If your customers compare you online before they contact you, you're in the right place.
+          <p className="max-w-[75ch] font-sans text-base lg:text-[1.0625rem] leading-normal lg:leading-relaxed text-[#292B2E]/70">
+            Contractors, medical and wellness practices, real estate, professional services, associations, and{" "}
+            <span className="whitespace-nowrap text-[#B23E16]">anesthesia &amp; CRNA</span> businesses are a few of the industries we've built for. If your business depends on earning trust before the first conversation, it's a fit, whatever the industry.
           </p>
         </div>
       </section>
