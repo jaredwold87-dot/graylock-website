@@ -3,7 +3,7 @@ import { clientLogos } from "@/data/clientLogos";
 /** Scrolling row of client logos directly beneath the homepage hero. */
 export function ClientTrustBar() {
   return (
-      <section aria-labelledby="client-trust-heading" className="bg-white pt-4 pb-6 md:pt-5 md:pb-7">
+      <section aria-labelledby="client-trust-heading" className="bg-white pt-4 pb-16 md:pt-5 md:pb-24">
         <h2
           id="client-trust-heading"
           className="mb-2 md:mb-3 text-center font-sans text-[0.7rem] md:text-xs font-semibold uppercase tracking-[0.25em] text-[#6b6f75]"
@@ -34,14 +34,14 @@ export function ClientTrustBar() {
             ))}
           </div>
         </div>
-        <div className="max-w-7xl mx-auto mt-7 md:mt-9 px-6 md:px-12 grid md:grid-cols-2 md:items-center gap-3 md:gap-10">
+        <div className="max-w-7xl mx-auto mt-16 md:mt-24 px-6 md:px-12 grid lg:grid-cols-2 lg:items-center gap-6 lg:gap-16">
           <div>
-            <span className="text-[#B23E16] font-bold tracking-wider text-sm uppercase mb-2 block">Who We Work With</span>
-            <h2 className="text-2xl lg:text-[2rem] leading-tight font-display font-medium text-[#292B2E] tracking-tight text-balance">
+            <span className="text-[#B23E16] font-bold tracking-wider text-sm uppercase mb-4 block">Who We Work With</span>
+            <h2 className="text-4xl md:text-5xl lg:text-[52px] lg:leading-[1.1] font-display font-medium text-[#292B2E] tracking-tight text-balance">
               Built for businesses that run on reputation.
             </h2>
           </div>
-          <p className="max-w-[75ch] font-sans text-base lg:text-[1.0625rem] leading-normal lg:leading-relaxed text-[#292B2E]/70">
+          <p className="max-w-[75ch] font-sans text-lg md:text-xl leading-relaxed text-[#292B2E]/70">
             Whether you run a contracting company, a healthcare or anesthesia &amp; CRNA practice, a real estate team, a professional firm, or an association, your website is usually the first thing a referral or prospect sees. We work with established businesses and organizations across the country that want a site that actually reflects the quality of their work.
           </p>
         </div>
