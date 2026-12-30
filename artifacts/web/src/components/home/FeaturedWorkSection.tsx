@@ -1,7 +1,8 @@
 import { Link } from "wouter";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import desktopWebsite from "@/assets/work/interior-finishes-transformation.webp";
-import mobileWebsite from "@/assets/interior-finishes-mobile.webp";
+import { ProjectDevices } from "@/components/portfolio/ProjectDevices";
+import type { FeaturedProject } from "@/data/portfolioTypes";
 
 export function FeaturedWorkSection() {
   return (
@@ -66,29 +67,15 @@ export function FeaturedWorkSection() {
         </ScrollReveal>
 
         <ScrollReveal delay={0.1}>
-          <figure className="relative mx-auto w-full max-w-[760px] pb-[12%] pr-[7%]">
-            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#090909] shadow-[0_28px_80px_rgba(0,0,0,0.42)]">
-              <div className="flex h-8 items-center gap-2 border-b border-white/[0.08] bg-[#171717] px-4">
-                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-              </div>
-              <img
-                src={desktopWebsite}
-                alt="Desktop view of the Interior Finishes Cabinets and Design website created by Graylock Digital"
-                className="block h-auto w-full"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <img
-              src={mobileWebsite}
-              alt="Mobile view of the Interior Finishes Cabinets and Design website created by Graylock Digital"
-              className="absolute bottom-0 right-0 h-auto w-[24%] min-w-[92px] drop-shadow-[0_20px_32px_rgba(0,0,0,0.55)]"
-              loading="lazy"
-              decoding="async"
+          <div className="mx-auto w-full max-w-[760px]">
+            <ProjectDevices
+              project={{
+                name: "Interior Finishes Cabinets and Design",
+                url: "https://www.interiorfinishesreno.com/",
+                image: desktopWebsite,
+              } as FeaturedProject}
             />
-          </figure>
+          </div>
         </ScrollReveal>
 
         <div className="lg:hidden">

@@ -1,6 +1,8 @@
 import { Link } from "wouter";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { ArrowRight, Lock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { ProjectDevices } from "@/components/portfolio/ProjectDevices";
+import type { FeaturedProject } from "@/data/portfolioTypes";
 import perksTransformation from "@/assets/work/perks-transformation.webp";
 
 export function TestimonialSection() {
@@ -29,28 +31,13 @@ export function TestimonialSection() {
                   Petroleum Infrastructure, Fueling Systems &amp; Service
                 </p>
               </div>
-              <div className="rounded-xl md:rounded-2xl overflow-hidden shadow-2xl border border-black/10 bg-[#15151a] ring-1 ring-black/5">
-                <div className="flex items-center gap-2 px-4 py-2.5 md:py-3 bg-[#1f1f26] border-b border-white/5">
-                  <span className="flex gap-1.5">
-                    <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-                    <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
-                    <span className="w-3 h-3 rounded-full bg-[#28c840]" />
-                  </span>
-                  <div className="flex-1 flex justify-center">
-                    <div className="flex items-center gap-2 w-full max-w-xs px-3 py-1.5 rounded-md bg-[#15151a] border border-white/5">
-                      <Lock size={11} className="text-stone/60 shrink-0" aria-hidden="true" />
-                      <span className="h-1.5 flex-1 rounded-full bg-white/10" />
-                    </div>
-                  </div>
-                </div>
-                <img
-                  src={perksTransformation}
-                  alt="L.A. Perks Petroleum Specialists website homepage designed by Graylock Digital"
-                  className="w-full h-auto block"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <ProjectDevices
+                project={{
+                  name: "L.A. Perks Petroleum Specialists",
+                  url: "https://www.perkspetroleum.com/",
+                  image: perksTransformation,
+                } as FeaturedProject}
+              />
             </div>
           </ScrollReveal>
 
