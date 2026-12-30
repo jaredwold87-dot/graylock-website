@@ -17,7 +17,7 @@ export function TestimonialSection() {
             A Website Partner Who Learns Your Business First.
           </h2>
         </ScrollReveal>
-        <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <div className="grid md:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 items-center">
           <ScrollReveal delay={0.1}>
             <div className="max-w-xl mx-auto">
               <div className="mb-6">
@@ -44,7 +44,7 @@ export function TestimonialSection() {
           <ScrollReveal delay={0.15}>
             <figure>
               <p className="mb-5 font-sans text-sm text-[#4a5568]">Client testimonial</p>
-              <blockquote className="font-display text-xl md:text-2xl text-[#1a202c] leading-snug mb-6">
+              <blockquote className="font-sans text-base text-[#1a202c]/80 leading-relaxed mb-6">
                 &ldquo;Working with Tim and the team at Graylock Digital was an
                 outstanding experience from start to finish. The amount of time and
                 effort they invested in researching our industry and truly
