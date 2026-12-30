@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Phone } from "lucide-react";
+import { SocialLinks } from "./SocialLinks";
 import { useSiteSettingsContext } from "@/hooks/SiteSettingsContext";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from "@/lib/contact";
 
@@ -27,6 +28,10 @@ export function Footer() {
           <p className="text-offwhite/85 font-sans mt-4 max-w-xs leading-relaxed">
             Custom websites for trust-based businesses. Done for you, maintained forever.
           </p>
+          <div className="mt-6">
+            <h5 className="text-offwhite font-sans font-semibold text-xs uppercase tracking-wider mb-2">Follow Us</h5>
+            <SocialLinks className="-ml-2" />
+          </div>
           {officeHours && Object.keys(officeHours).length > 0 && (
             <div className="mt-6">
               <h5 className="text-offwhite font-sans font-semibold text-xs uppercase tracking-wider mb-3">Office Hours</h5>

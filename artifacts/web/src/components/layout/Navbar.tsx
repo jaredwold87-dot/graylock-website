@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CONTACT_PHONE_TEL } from "@/lib/contact";
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from "@/lib/contact";
+import { SocialLinks } from "./SocialLinks";
 import { REALTOR_LANDING_PATH, realtorGetStartedHref } from "@/lib/realtorLinks";
 import { useBookingCtaClick } from "@/components/booking/BookCallContext";
 import { WELL_DRILLER_LANDING_PATH, wellDrillerGetStartedHref } from "@/lib/wellDrillerLinks";
@@ -84,22 +85,77 @@ export function Navbar() {
     <>
       <nav
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 px-6 md:px-12",
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
           isScrolled
-            ? "bg-[#0F0F0F] border-b border-gunmetal/50 py-3 shadow-[0_1px_0_rgba(232,93,38,0.1),0_4px_20px_rgba(0,0,0,0.3)]"
-            : "bg-transparent border-b border-transparent"
+            ? "bg-[#0F0F0F] shadow-[0_4px_20px_rgba(0,0,0,0.3)]"
+            : "bg-transparent"
         )}
       >
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-6">
-          <Link href="/" className="flex items-center group flex-shrink-0">
-            <img
-              src={`${import.meta.env.BASE_URL}logo-horizontal.png`}
-              alt="Graylock Digital"
-              className="h-8 md:h-11 w-auto group-hover:opacity-90 transition-opacity"
-            />
-          </Link>
+        {/* Top row: brand, social, contact and booking */}
+        <div
+          className={cn(
+            "px-6 md:px-12 transition-all duration-300",
+            isScrolled ? "py-3 md:py-1.5" : "py-4 md:py-3"
+          )}
+        >
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <Link href="/" className="flex items-center group flex-shrink-0">
+              <img
+                src={`${import.meta.env.BASE_URL}logo-horizontal.png`}
+                alt="Graylock Digital"
+                className={cn(
+                  "h-8 w-auto group-hover:opacity-90 transition-all duration-300",
+                  isScrolled ? "md:h-9" : "md:h-11"
+                )}
+              />
+            </Link>
 
-          <div className="hidden md:flex items-center justify-center flex-1 gap-6 lg:gap-9">
+            <div className="hidden md:flex items-center gap-4 lg:gap-6 flex-shrink-0">
+              <SocialLinks />
+              <span className="hidden lg:block h-7 w-px bg-white/15" aria-hidden="true" />
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="hidden xl:block text-offwhite/90 hover:text-orange font-sans text-sm transition-colors whitespace-nowrap"
+              >
+                {CONTACT_EMAIL}
+              </a>
+              <a
+                href={`tel:${CONTACT_PHONE_TEL}`}
+                className="hidden lg:flex items-center gap-2 text-offwhite hover:text-orange font-sans font-bold text-base transition-colors whitespace-nowrap"
+              >
+                <Phone size={15} aria-hidden="true" />
+                {CONTACT_PHONE_DISPLAY}
+              </a>
+              <Link
+                href={bookingHref}
+                onClick={(e) => {
+                  trackBookingCta();
+                  bookingClick?.(e);
+                }}
+                className="cta-shimmer bg-orange text-white text-sm font-bold px-5 py-2.5 rounded hover:bg-orange/90 transition-all duration-300 shadow-[0_2px_12px_rgba(232,93,38,0.25)] hover:shadow-[0_4px_20px_rgba(232,93,38,0.4)] hover:-translate-y-0.5 whitespace-nowrap"
+              >
+                {bookingLabel}
+              </Link>
+            </div>
+
+            <button
+              className="md:hidden text-offwhite hover:text-orange transition-colors"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Second row: page links (desktop and tablet) */}
+        <div className="hidden md:block border-y border-white/10 bg-white/[0.05] px-6 md:px-12">
+          <div
+            className={cn(
+              "max-w-7xl mx-auto flex items-center justify-center gap-7 lg:gap-12 transition-all duration-300",
+              isScrolled ? "h-9" : "h-11"
+            )}
+          >
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.path}
@@ -121,34 +177,6 @@ export function Navbar() {
               </Link>
             ))}
           </div>
-
-          <div className="hidden md:flex items-center gap-6 flex-shrink-0">
-            <a
-              href={`tel:${CONTACT_PHONE_TEL}`}
-              className="hidden lg:flex items-center gap-2 text-offwhite/90 hover:text-orange font-sans font-semibold text-sm transition-colors whitespace-nowrap"
-            >
-              <Phone size={15} aria-hidden="true" />
-              Call Now
-            </a>
-            <Link
-              href={bookingHref}
-              onClick={(e) => {
-                trackBookingCta();
-                bookingClick?.(e);
-              }}
-              className="cta-shimmer bg-orange text-white text-sm font-bold px-5 py-2.5 rounded hover:bg-orange/90 transition-all duration-300 shadow-[0_2px_12px_rgba(232,93,38,0.25)] hover:shadow-[0_4px_20px_rgba(232,93,38,0.4)] hover:-translate-y-0.5 whitespace-nowrap"
-            >
-              {bookingLabel}
-            </Link>
-          </div>
-
-          <button
-            className="md:hidden text-offwhite hover:text-orange transition-colors"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
         </div>
       </nav>
 
@@ -195,6 +223,7 @@ export function Navbar() {
             <Phone size={18} aria-hidden="true" />
             Tap to Call
           </a>
+          <SocialLinks className="gap-4" />
         </div>
       </div>
     </>

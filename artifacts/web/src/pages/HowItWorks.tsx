@@ -43,7 +43,7 @@ export default function HowItWorks() {
         backgroundImage={processHeroBg}
       />
 
-      <section className="bg-[#0f0f0f] pt-24 pb-12 px-6 md:px-12 relative overflow-hidden">
+      <section className="bg-[#0f0f0f] pt-24 md:pt-32 pb-12 px-6 md:px-12 relative overflow-hidden">
         <div className="max-w-5xl mx-auto relative">
           <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-1 bg-white/10 -translate-x-1/2 rounded-full"></div>
 

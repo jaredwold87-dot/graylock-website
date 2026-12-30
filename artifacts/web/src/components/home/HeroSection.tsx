@@ -69,7 +69,7 @@ export function HeroSection() {
       <div className="absolute hidden lg:flex pointer-events-none left-[75%] -translate-x-1/2 top-[20vh] w-[min(44vw,656px)] xl:w-[min(47vw,700px)] z-[11] flex-col items-center">
         <HeroShowcase eager />
       </div>
-      <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10 pt-32 pb-16 md:py-24 md:flex-1 md:flex md:items-center lg:items-start lg:pt-[20vh]">
+      <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10 pt-32 pb-16 md:pt-36 md:pb-24 md:flex-1 md:flex md:items-center lg:items-start lg:pt-[20vh]">
         <div className="max-w-2xl">
           <ScrollReveal>
             <p className="text-[#E85D26] text-xs md:text-sm font-sans font-bold uppercase tracking-widest mb-4">
