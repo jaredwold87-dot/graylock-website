@@ -5,7 +5,7 @@ import { CTAButton } from "@/components/ui/CTAButton";
 import { ElevatedHero } from "@/components/ui/ElevatedHero";
 import { WhatWeDeliverSection } from "@/components/home/WhatWeDeliverSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
-import atlasAnesthesiaTransformation from "@/assets/work/atlas-anesthesia-transformation.webp";
+import type { FeaturedProject } from "@/data/portfolioTypes";
 import {
   Eye,
   TrendingUp,
@@ -574,10 +574,10 @@ export default function WebsiteDesignOverview() {
 
       {/* What we deliver */}
       <WhatWeDeliverSection
-        imageSrc={atlasAnesthesiaTransformation}
-        imageAlt="Atlas Anesthesia website built by Graylock, shown in a desktop browser."
-        framed
-        frameUrl="atlasanesthesia.co"
+        project={{
+          name: "Renewed Vitality & Wellness",
+          url: "https://renewedvitalityandwellness.com/",
+        } as FeaturedProject}
       />
 
       <TopicSection

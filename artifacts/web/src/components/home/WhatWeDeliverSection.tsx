@@ -1,5 +1,7 @@
-import { CheckCircle2, Lock } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { ProjectDevices } from "@/components/portfolio/ProjectDevices";
+import type { FeaturedProject } from "@/data/portfolioTypes";
 
 const DELIVER_ITEMS = [
   {
@@ -26,16 +28,10 @@ const DELIVER_ITEMS = [
 
 export function WhatWeDeliverSection({
   homepage = false,
-  imageSrc,
-  imageAlt,
-  framed,
-  frameUrl = "advantagehomeimprovement.com",
+  project,
 }: {
   homepage?: boolean;
-  imageSrc?: string;
-  imageAlt?: string;
-  framed?: boolean;
-  frameUrl?: string;
+  project?: FeaturedProject;
 } = {}) {
   const items = homepage ? [
     {
@@ -55,10 +51,6 @@ export function WhatWeDeliverSection({
       description: "Responsive design, fast-loading pages, and sound technical foundations help people and search engines access and understand your website.",
     },
   ] : DELIVER_ITEMS;
-  const resolvedImageSrc =
-    imageSrc ?? `${import.meta.env.BASE_URL}west-coast-device-straight.webp`;
-  const resolvedImageAlt =
-    imageAlt ?? "A Graylock-built website shown on a laptop and a phone";
   return (
     <section className="bg-[#F5F5F5] py-20 md:py-28 px-6 md:px-12">
       <div className="max-w-6xl mx-auto">
@@ -76,37 +68,12 @@ export function WhatWeDeliverSection({
 
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-10 items-center">
           <ScrollReveal className="order-2 lg:order-1">
-            {framed ? (
-              <div className="w-full">
-                <div className="bg-[#1c1c1e] rounded-t-2xl p-2 md:p-3 shadow-2xl">
-                  <div className="rounded-lg overflow-hidden bg-white">
-                    <div className="flex items-center gap-1.5 bg-[#2a2a2d] px-3 py-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" aria-hidden="true" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" aria-hidden="true" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" aria-hidden="true" />
-                      <div className="ml-3 flex-1 bg-[#1c1c1e] rounded px-3 py-1 text-[#9aa0a6] font-sans text-[10px] md:text-[11px] truncate flex items-center gap-1.5">
-                        <Lock size={9} className="text-[#34c759] shrink-0" aria-hidden="true" />
-                        {frameUrl}
-                      </div>
-                    </div>
-                    <img
-                      src={resolvedImageSrc}
-                      alt={resolvedImageAlt}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-auto block"
-                    />
-                  </div>
-                </div>
-                <div className="relative w-[106%] -translate-x-[2.83%]">
-                  <div className="h-3 md:h-4 bg-gradient-to-b from-[#dcdfe4] via-[#bcc0c6] to-[#9398a0] rounded-b-xl shadow-xl" />
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 md:w-28 h-1.5 md:h-2 bg-[#8b9098] rounded-b-xl" />
-                </div>
-              </div>
+            {project ? (
+              <ProjectDevices project={project} />
             ) : (
               <img
-                src={resolvedImageSrc}
-                alt={resolvedImageAlt}
+                src={`${import.meta.env.BASE_URL}west-coast-device-straight.webp`}
+                alt="A Graylock-built website shown on a laptop and a phone"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-auto drop-shadow-2xl"
