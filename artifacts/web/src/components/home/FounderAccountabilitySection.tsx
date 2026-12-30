@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import founderTim from "@/assets/founder-tim.webp";
-import founderJared from "@/assets/founder-jared.webp";
+import founderTim from "@/assets/founder-tim-square.webp";
+import founderJared from "@/assets/founder-jared-square.webp";
 
 const FOUNDERS = [
   {
@@ -38,13 +38,15 @@ export function FounderAccountabilitySection() {
           </p>
         </ScrollReveal>
 
-        <div className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
+        <div className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-12 md:grid-cols-2 md:gap-8">
           {FOUNDERS.map((founder, index) => (
             <ScrollReveal key={founder.name} delay={index * 0.1} className="mx-auto w-full max-w-sm text-center">
               <img
                 src={founder.image}
                 alt={`${founder.name}, ${founder.role}`}
-                className="aspect-square h-auto w-full object-cover object-top grayscale"
+                width={640}
+                height={640}
+                className="mx-auto aspect-square h-auto w-56 object-cover grayscale"
                 loading="lazy"
                 decoding="async"
               />
