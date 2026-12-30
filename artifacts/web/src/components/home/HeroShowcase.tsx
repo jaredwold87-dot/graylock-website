@@ -48,8 +48,8 @@ const slides = [
   },
 ];
 
-const SLIDE_MS = 9000;
-const FADE_MS = 1100;
+const SLIDE_MS = 5000;
+const FADE_MS = 800;
 
 // Screen positions inside the 1088x708 device frame.
 const laptopScreen = { left: "11.21%", top: "5.08%", width: "78.21%", height: "76.55%" };
@@ -198,8 +198,8 @@ export function HeroShowcase({ eager = false }: { eager?: boolean }) {
               transition: reducedMotion
                 ? "none"
                 : i === active
-                  ? `opacity 600ms ease ${FADE_MS - 600}ms, visibility 0s`
-                  : "opacity 450ms ease, visibility 0s 450ms",
+                  ? `opacity 450ms ease ${FADE_MS - 450}ms, visibility 0s`
+                  : "opacity 350ms ease, visibility 0s 350ms",
             }}
           >
             {slide.stars && (
