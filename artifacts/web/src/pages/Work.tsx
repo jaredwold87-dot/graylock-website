@@ -531,6 +531,7 @@ const featuredProjects: FeaturedProject[] = [
 ];
 
 const featuredProjectPriority = [
+  "Ricki Stevens Design",
   "The Kitchen Concierge",
   "Liquid Soul Hydration",
   "Legacy Outdoor Living",
@@ -571,6 +572,13 @@ const orderedFeaturedProjects = [
   const testimonial = confirmedPortfolioReviews[project.name];
   return testimonial ? { ...project, testimonial, placeholder: undefined } : project;
 });
+
+// Cowboy Exteriors sits about halfway down the page.
+const cowboyIndex = orderedFeaturedProjects.findIndex(project => project.name === "Cowboy Exteriors");
+if (cowboyIndex >= 0) {
+  const [cowboy] = orderedFeaturedProjects.splice(cowboyIndex, 1);
+  orderedFeaturedProjects.splice(Math.floor(orderedFeaturedProjects.length / 2), 0, cowboy);
+}
 
 function ProjectCard({ project, onClick }: { project: FeaturedProject; onClick: () => void }) {
   return (
