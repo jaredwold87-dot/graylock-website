@@ -34,6 +34,8 @@ const sites = [
   { name: "Vitality", category: "Telehealth & Aesthetics", url: "https://vitalityehealth.com/", description: "Telehealth primary care, hormone support, weight management, and aesthetic and wellness services." },
   { name: "Weekend Warriors Equipment Rental", category: "Equipment Rental", url: "https://weekendwarriorequipmentrental.com/", description: "Equipment rental for home, land, yard, and contractor projects in Spring Creek and Elko, Nevada." },
   { name: "Whiskers Creek", category: "Event Hosting", url: "https://whiskerscreek.com/", description: "Event hosting for fundraisers, banquets, live programs, specialty events, and wedding receptions." },
+  { name: "Cowboy Exteriors", category: "Pressure & Soft Washing", url: "https://cowboyexteriorservices.com/", description: "Pressure washing, soft washing, window cleaning, and gutter cleaning for homes in Lakeland, Polk County, and Tampa Bay." },
+  { name: "Ricki Stevens Design", category: "Home Design & Remodels", url: "https://www.rickistevensdesign.com/", description: "Full-service residential design in Sacramento, including floor plans, 3D renderings, remodels, permits, outdoor living, and construction management." },
   { name: "YogaSOL", category: "Yoga & Mindfulness", url: "https://yogasolrising.com/", description: "Science-informed yoga, breathwork, and mindfulness for care teams, professional communities, and retreats." },
 ];
 

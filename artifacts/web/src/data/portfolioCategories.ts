@@ -14,6 +14,7 @@ export type PortfolioCategory = typeof portfolioCategories[number];
 const domains: Record<PortfolioCategory, string[]> = {
   "Home Services & Contractors": [
     "greenfieldweldingandrepair.com",
+    "cowboyexteriorservices.com", "rickistevensdesign.com",
     "myelectrician618.com",
     "spokanekitchenconcierge.com", "championwaterwellservice.com", "legacyoutdoorlivingnv.com",
     "camascreeklumber.com", "meagherbuilders.com", "interiorfinishesreno.com",
