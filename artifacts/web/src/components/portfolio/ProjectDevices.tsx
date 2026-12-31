@@ -24,6 +24,11 @@ export function ProjectDevices({ project }: { project: FeaturedProject }) {
   if (!desktop) return <img src={project.image} alt={project.name} loading="lazy" className="w-full h-auto object-contain" />;
 
   return <div ref={container} className="portfolio-device-stage">
+    {/* Screenshots load on scroll; this gives crawlers without JavaScript the image links. */}
+    {import.meta.env.SSR && <noscript>
+      <img src={desktop} alt={`${project.name} website on desktop`}/>
+      {mobile && <img src={mobile} alt={`${project.name} website on mobile`}/>}
+    </noscript>}
     <svg viewBox="0 0 1000 562" role="img" aria-label={`${project.name} website displayed on a silver laptop`}>
       <defs>
         <linearGradient id={`rim-${uid}`} x2="1" y2="1"><stop stopColor="#b8b8b9"/><stop offset=".2" stopColor="#49494b"/><stop offset=".6" stopColor="#181819"/><stop offset="1" stopColor="#a6a6aa"/></linearGradient>

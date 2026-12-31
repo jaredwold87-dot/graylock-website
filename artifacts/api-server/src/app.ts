@@ -42,10 +42,11 @@ if (process.env.NODE_ENV === "production") {
 
   const frontendDist = path.resolve(currentDir, "..", "..", "web", "dist", "public");
 
-  app.use(express.static(frontendDist));
+  // Public pages are prerendered to <route>.html at build time.
+  app.use(express.static(frontendDist, { extensions: ["html"], redirect: false }));
 
   app.get("{*path}", (_req, res) => {
-    res.sendFile(path.join(frontendDist, "index.html"));
+    res.sendFile(path.join(frontendDist, "spa.html"));
   });
 }
 

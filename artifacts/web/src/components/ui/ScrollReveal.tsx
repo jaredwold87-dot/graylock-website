@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { prerenderBoot } from "@/lib/prerenderBoot";
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -46,6 +47,9 @@ export function ScrollReveal({ children, className, delay = 0 }: ScrollRevealPro
 
     // Reduced-motion: leave content fully visible, no animation.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Already on screen as prerendered HTML: don't hide it and fade it back in.
+    if (prerenderBoot.active && el.getBoundingClientRect().top < window.innerHeight) return;
 
     // ── Prepare hidden state (synchronous, before first paint) ─────────────
     el.style.opacity = "0";

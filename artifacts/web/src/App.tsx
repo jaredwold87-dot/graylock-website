@@ -1,5 +1,7 @@
 import { Switch, Route, Router as WouterRouter, useLocation, Redirect } from "wouter";
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, Suspense } from "react";
+import { lazyPage } from "@/lib/lazyPage";
+import { prerenderBoot } from "@/lib/prerenderBoot";
 import { usePageTracking } from "@/hooks/usePageTracking";
 import { SiteSettingsProvider } from "@/hooks/SiteSettingsContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -28,28 +30,56 @@ import AcceptableUsePolicy from "@/pages/AcceptableUsePolicy";
 import Sitemap from "@/pages/Sitemap";
 import NotFound from "@/pages/not-found";
 
-const AccountantsIndustry = lazy(() => import("@/pages/industries/Accountants"));
-const Chiropractors = lazy(() => import("@/pages/industries/Chiropractors"));
-const Dentists = lazy(() => import("@/pages/industries/Dentists"));
-const Optometrists = lazy(() => import("@/pages/industries/Optometrists"));
-const PhysicalTherapists = lazy(() => import("@/pages/industries/PhysicalTherapists"));
-const Physicians = lazy(() => import("@/pages/industries/Physicians"));
-const Psychologists = lazy(() => import("@/pages/industries/Psychologists"));
-const IndustrialConstruction = lazy(() => import("@/pages/industries/IndustrialConstruction"));
-const LocalServiceBusinesses = lazy(() => import("@/pages/industries/LocalServiceBusinesses"));
-const HomeBuilders = lazy(() => import("@/pages/industries/HomeBuilders"));
+const AccountantsIndustry = lazyPage(() => import("@/pages/industries/Accountants"));
+const Chiropractors = lazyPage(() => import("@/pages/industries/Chiropractors"));
+const Dentists = lazyPage(() => import("@/pages/industries/Dentists"));
+const Optometrists = lazyPage(() => import("@/pages/industries/Optometrists"));
+const PhysicalTherapists = lazyPage(() => import("@/pages/industries/PhysicalTherapists"));
+const Physicians = lazyPage(() => import("@/pages/industries/Physicians"));
+const Psychologists = lazyPage(() => import("@/pages/industries/Psychologists"));
+const IndustrialConstruction = lazyPage(() => import("@/pages/industries/IndustrialConstruction"));
+const LocalServiceBusinesses = lazyPage(() => import("@/pages/industries/LocalServiceBusinesses"));
+const HomeBuilders = lazyPage(() => import("@/pages/industries/HomeBuilders"));
 import Realtors from "@/pages/industries/Realtors";
 
-const WellDrillers = lazy(() => import("@/pages/industries/WellDrillers"));
-const CabinetMakers = lazy(() => import("@/pages/industries/CabinetMakers"));
-const Auctioneers = lazy(() => import("@/pages/industries/Auctioneers"));
-const WebsiteDesignOverview = lazy(() => import("@/pages/WebsiteDesignOverview"));
-const OurStrategy = lazy(() => import("@/pages/strategy/OurStrategy"));
-const WebsiteDesign = lazy(() => import("@/pages/strategy/WebsiteDesign"));
-const SEOPage = lazy(() => import("@/pages/strategy/SEO"));
-const GoogleBusinessProfilePage = lazy(() => import("@/pages/strategy/GoogleBusinessProfile"));
-const LeadGenerationPage = lazy(() => import("@/pages/strategy/LeadGeneration"));
-const BuildFeeWaiverDashboard = lazy(() => import("@/pages/admin/BuildFeeWaiverDashboard"));
+const WellDrillers = lazyPage(() => import("@/pages/industries/WellDrillers"));
+const CabinetMakers = lazyPage(() => import("@/pages/industries/CabinetMakers"));
+const Auctioneers = lazyPage(() => import("@/pages/industries/Auctioneers"));
+const WebsiteDesignOverview = lazyPage(() => import("@/pages/WebsiteDesignOverview"));
+const OurStrategy = lazyPage(() => import("@/pages/strategy/OurStrategy"));
+const WebsiteDesign = lazyPage(() => import("@/pages/strategy/WebsiteDesign"));
+const SEOPage = lazyPage(() => import("@/pages/strategy/SEO"));
+const GoogleBusinessProfilePage = lazyPage(() => import("@/pages/strategy/GoogleBusinessProfile"));
+const LeadGenerationPage = lazyPage(() => import("@/pages/strategy/LeadGeneration"));
+const BuildFeeWaiverDashboard = lazyPage(() => import("@/pages/admin/BuildFeeWaiverDashboard"));
+
+const lazyRoutes: Record<string, { preload: () => Promise<unknown> }> = {
+  "/websites-for-accountants": AccountantsIndustry,
+  "/websites-for-chiropractors": Chiropractors,
+  "/websites-for-dentists": Dentists,
+  "/websites-for-optometrists": Optometrists,
+  "/websites-for-physical-therapists": PhysicalTherapists,
+  "/websites-for-physicians": Physicians,
+  "/websites-for-psychologists": Psychologists,
+  "/websites-for-industrial-construction": IndustrialConstruction,
+  "/other-service-businesses": LocalServiceBusinesses,
+  "/websites-for-home-builders": HomeBuilders,
+  "/websites-for-well-drillers": WellDrillers,
+  "/websites-for-cabinet-makers": CabinetMakers,
+  "/websites-for-auctioneers": Auctioneers,
+  "/services": WebsiteDesignOverview,
+  "/our-strategy": OurStrategy,
+  "/website-design": WebsiteDesign,
+  "/seo-for-small-business": SEOPage,
+  "/google-business-profile": GoogleBusinessProfilePage,
+  "/lead-generation-for-small-business": LeadGenerationPage,
+  "/admin/experiments/build-fee-waiver": BuildFeeWaiverDashboard,
+};
+
+/** Loads a route's code before the first render (no-op for eager pages). */
+export function preloadRoute(path: string) {
+  return lazyRoutes[path]?.preload() ?? Promise.resolve();
+}
 
 const queryClient = new QueryClient();
 
@@ -70,7 +100,8 @@ function ScrollToTop() {
         }
       };
       tryScroll();
-    } else {
+    } else if (!prerenderBoot.active) {
+      // A visitor may already be reading the prerendered page; don't jump them.
       window.scrollTo(0, 0);
     }
   }, [location]);
@@ -173,12 +204,12 @@ function SiteContent() {
   );
 }
 
-function App() {
+function App({ ssrPath }: { ssrPath?: string }) {
   return (
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")} ssrPath={ssrPath}>
             <GlobalSchema />
             <ScrollToTop />
             <SiteSettingsProvider>

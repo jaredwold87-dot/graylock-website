@@ -23,3 +23,4 @@
 - [Discovery form entry point](discovery-form-entrypoint.md) — form redesigns must cover the actual CTA popup, not only the standalone page.
 - [Homepage offers](homepage-offer-presentation.md) — editorial statement plus open numbered commitments; card experiment rejected as too SaaS-like.
 - [Industry source gates](industry-source-gates.md) — exact supplied copy is not evidence; verify quotations and policy claims, omit failed proof, and link to current terms.
+- [Prerendered public pages](prerendered-pages.md) — new public pages must be in sitemap.xml or crawlers get an empty shell.
